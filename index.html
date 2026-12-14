@@ -90,8 +90,8 @@ input[type=checkbox]{width:26px;min-height:26px}
 .acciones .principal{background:#ffd166;color:#201a05;font-weight:700}
 a{color:#a8d8ff}
 #prox{font-size:4.2vmin;color:#ffe29a;margin-top:1.2vmin;min-height:1.2em}
-.vista.foto{overflow:hidden;border-radius:18px;background-size:cover;background-position:center}
-.vista.foto img{position:absolute;max-width:none;will-change:transform;pointer-events:none}
+.vista.foto{overflow:hidden;border-radius:18px}
+.vista.foto img{position:absolute;max-width:none;will-change:transform;backface-visibility:hidden;pointer-events:none}
 .vista.entra,.vista.sale{visibility:visible}
 .vista.entra{z-index:2}
 .e-desvanecer.sale{animation:s-desv .35s ease both}
@@ -539,31 +539,27 @@ cargada=item;
 var img=$("v-foto").firstChild, f=fotos[item.k%fotos.length];
 if(movimiento){movimiento.cancel();movimiento=null}
 img.style.visibility="hidden";
-$("v-foto").style.backgroundImage="none";
 $("v-foto").setAttribute("data-k",item.k);
 img.onload=function(){if(cargada===item) encuadrar(img)};
 img.src=f.url;
 }
-/* La foto empieza un poco más cerca (lo justo para pasear) y se aleja hasta verse entera */
-var CERCA=1.22;
+/* La foto siempre llena el panel. Empieza apenas más cerca, se va alejando y recorre
+   de un lado al otro lo que no cabe, a velocidad constante */
+var CERCA=1.12;
 function encuadrar(img){
 var W=zona.clientWidth, H=zona.clientHeight;
-var e=Math.min(W/img.naturalWidth,H/img.naturalHeight), w=img.naturalWidth*e, h=img.naturalHeight*e;
+var e=Math.max(W/img.naturalWidth,H/img.naturalHeight), w=img.naturalWidth*e, h=img.naturalHeight*e;
 img.style.width=w+"px"; img.style.height=h+"px"; img.style.left=(W-w)/2+"px"; img.style.top=(H-h)/2+"px";
 img.style.visibility="";
-ponerFondo(img);
 if(!img.animate) return;
-var mx=Math.max(0,(w*CERCA-W)/2), my=Math.max(0,(h*CERCA-H)/2);
-var dx=Math.random()<.5?1:-1, dy=my>mx?1:(Math.random()<.5?1:-1);
-movimiento=img.animate([{transform:"translate("+(dx*mx).toFixed(1)+"px,"+(dy*my).toFixed(1)+"px) scale("+CERCA+")"},{transform:"translate(0px,0px) scale(1)"}],
-{duration:cfg.seg*800,easing:"ease-in-out",fill:"both"});
-if(idActual()!=="v-foto") movimiento.pause();
+function cuadro(s,dx,dy){
+var mx=Math.min((w*s-W)/2,320), my=Math.min((h*s-H)/2,320);
+return "translate3d("+(dx*mx).toFixed(2)+"px,"+(dy*my).toFixed(2)+"px,0) scale("+s+")";
 }
-/* Detrás de la foto va ella misma, muy borrosa y oscura */
-function ponerFondo(img){
-var c=document.createElement("canvas"); c.width=c.height=18;
-var g=c.getContext("2d"); g.drawImage(img,0,0,18,18); g.fillStyle="rgba(7,11,28,.6)"; g.fillRect(0,0,18,18);
-$("v-foto").style.backgroundImage="url("+c.toDataURL()+")";
+var dx=Math.random()<.5?1:-1, dy=h-H>w-W?1:(Math.random()<.5?1:-1);
+movimiento=img.animate([{transform:cuadro(CERCA,dx,dy)},{transform:cuadro(1,-dx,-dy)}],
+{duration:cfg.seg*1000+1500,easing:"linear",fill:"both"});
+if(idActual()!=="v-foto") movimiento.pause();
 }
 window.addEventListener("resize",function(){
 if(!cargada) return;
@@ -1179,7 +1175,7 @@ c.rayo-=dt*2.6;
 }
 function animarCielo(ms){
 requestAnimationFrame(animarCielo);
-if(ms-cuadroAnterior<32) return;
+if(ms-cuadroAnterior<(cinta[actual].v==="v-foto"&&!/lluvia|tormenta|nieve/.test(escena)?80:32)) return;
 var dt=Math.min(.1,(ms-cuadroAnterior)/1000); cuadroAnterior=ms;
 var tipo=cfg.fondo?tipoCielo():"";
 if(!tipo){if(escena){escena=""; pincel.clearRect(0,0,lienzo.width,lienzo.height)} return}
