@@ -80,6 +80,61 @@ input[type=checkbox]{width:26px;min-height:26px}
 .dos{columns:2;column-gap:28px}
 .acciones .principal{background:#ffd166;color:#201a05;font-weight:700}
 a{color:#a8d8ff}
+#prox{font-size:4.2vmin;color:#ffe29a;margin-top:1.2vmin;min-height:1.2em}
+.vista.foto img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.vista.entra,.vista.sale{visibility:visible}
+.vista.entra{z-index:2}
+.e-desvanecer.sale{animation:s-desv .35s ease both}
+.e-desvanecer.entra{animation:e-desv .5s ease .3s both}
+.e-zoom.sale{animation:s-zoom .35s ease-in both}
+.e-zoom.entra{animation:e-zoom .5s ease-out .3s both}
+.e-voltear.sale{animation:s-volt .3s ease-in both}
+.e-voltear.entra{animation:e-volt .4s ease-out .3s both}
+.e-cubo.sale{transform-origin:100% 50%;animation:s-cubo .7s ease both}
+.e-cubo.entra{transform-origin:0 50%;animation:e-cubo .7s ease both}
+.e-subir.sale{animation:s-subir .55s ease both}
+.e-subir.entra{animation:e-subir .55s ease both}
+.e-girar.sale{animation:s-girar .4s ease-in both}
+.e-girar.entra{animation:e-girar .5s ease-out .35s both}
+.e-cortina.sale{animation:s-cort .7s ease both}
+.e-cortina.entra{animation:e-cort .7s ease both}
+@keyframes s-desv{from{transform:none;opacity:1}to{transform:none;opacity:0}}
+@keyframes e-desv{from{transform:none;opacity:0}to{transform:none;opacity:1}}
+@keyframes s-zoom{from{transform:scale(1);opacity:1}to{transform:scale(1.4);opacity:0}}
+@keyframes e-zoom{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes s-volt{from{transform:perspective(900px) rotateY(0deg)}to{transform:perspective(900px) rotateY(-90deg)}}
+@keyframes e-volt{from{transform:perspective(900px) rotateY(90deg)}to{transform:perspective(900px) rotateY(0deg)}}
+@keyframes s-cubo{from{transform:perspective(1000px) translateX(0) rotateY(0deg)}to{transform:perspective(1000px) translateX(-100%) rotateY(-90deg)}}
+@keyframes e-cubo{from{transform:perspective(1000px) translateX(100%) rotateY(90deg)}to{transform:perspective(1000px) translateX(0) rotateY(0deg)}}
+@keyframes s-subir{from{transform:translateY(0)}to{transform:translateY(-105%)}}
+@keyframes e-subir{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes s-girar{from{transform:rotate(0deg) scale(1);opacity:1}to{transform:rotate(-180deg) scale(0);opacity:0}}
+@keyframes e-girar{from{transform:rotate(180deg) scale(0);opacity:0}to{transform:rotate(0deg) scale(1);opacity:1}}
+@keyframes s-cort{from{transform:none;clip-path:inset(0 0 0 0)}to{transform:none;clip-path:inset(0 0 0 100%)}}
+@keyframes e-cort{from{transform:none;clip-path:inset(0 100% 0 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+#alarmas{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#10172e;z-index:10;overflow:auto;padding:24px}
+#alarmas.on{display:block}
+.alarma{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.alarma div{flex:1}
+.alarma b{display:block;font-size:28px;font-weight:600}
+.alarma span{font-size:14px;opacity:.75}
+.nueva{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#sonando{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:#1a1030;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;font-size:5vmin;text-align:center}
+#sonando.on{display:flex;animation:pulso 1.2s ease infinite}
+@keyframes pulso{50%{background:#5a3310}}
+#son-hora{font-size:28vmin;line-height:1;font-weight:250}
+#sonando button{font-size:6vmin;padding:2.5vmin 6vmin;min-width:60vmin}
+#ajustes h3{margin-top:18px}
+.nueva .principal,#sonando .principal{background:#ffd166;color:#201a05;font-weight:700}
+#minis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mini{position:relative;width:104px;height:78px}
+.mini img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.mini button{position:absolute;top:2px;right:2px;min-height:32px;width:32px;padding:0;background:rgba(0,0,0,.7)}
+#fotos-aviso{color:#ffe29a;font-size:15px;min-height:20px}
+#fijo{overflow:hidden;text-shadow:0 1px 4px rgba(0,0,0,.45),0 2px 18px rgba(0,0,0,.55)}
+#fijo>div,#fijo>span{position:relative;z-index:1}
+#fijo>#estado{position:absolute}
+#cielo{position:absolute;top:0;left:0;width:100%;height:100%}
 @media (orientation:portrait){
 #app{flex-direction:column}
 #fijo{flex:0 0 38%}
@@ -91,14 +146,17 @@ a{color:#a8d8ff}
 <div id="fondo"></div>
 <div id="app">
 <section id="fijo">
+<canvas id="cielo"></canvas>
 <div id="saludo"></div>
 <div id="hora"></div>
 <div id="sufijo"></div>
 <div id="fecha"></div>
+<div id="prox"></div>
 <span id="estado"></span>
 </section>
 <aside id="lateral">
 <div class="botones">
+<button id="b-alarmas" type="button">Alarmas</button>
 <button id="b-fijar" type="button">Fijar</button>
 <button id="b-ajustes" type="button">Ajustes</button>
 </div>
@@ -127,6 +185,11 @@ a{color:#a8d8ff}
 <div class="plato" id="m-foto"><div class="titulo"><h2 id="m-nombre"></h2><div id="m-meta"></div></div></div>
 <div class="cuerpo"><h3>Ingredientes (en inglés)</h3><ul id="m-ing"></ul><h3>Preparación (en inglés)</h3><div id="m-pasos"></div></div>
 </section>
+<section class="vista foto" id="v-foto0"><img alt=""></section>
+<section class="vista foto" id="v-foto1"><img alt=""></section>
+<section class="vista foto" id="v-foto2"><img alt=""></section>
+<section class="vista foto" id="v-foto3"><img alt=""></section>
+<section class="vista foto" id="v-foto4"><img alt=""></section>
 </main>
 <footer>
 <span id="puntos"></span>
@@ -148,16 +211,46 @@ a{color:#a8d8ff}
 <label>Temperatura <select id="c-unidad"><option value="f">°F</option><option value="c">°C</option></select></label>
 <label>Reloj <select id="c-reloj"><option value="12">12 horas</option><option value="24">24 horas</option></select></label>
 <label>Segundos por sección <select id="c-seg"><option>10</option><option>20</option><option>30</option><option>60</option></select></label>
+<label>Animación <select id="c-anim"><option value="todas">Alternar todas</option><option value="deslizar">Deslizar</option><option value="desvanecer">Desvanecer</option><option value="zoom">Zoom</option><option value="voltear">Voltear</option><option value="cubo">Cubo</option><option value="subir">Subir</option><option value="girar">Girar</option><option value="cortina">Cortina</option></select></label>
+<label>Fondo animado del reloj <input type="checkbox" id="c-fondo"></label>
 <label>Más recetas al azar (en inglés) <input type="checkbox" id="c-mundo"></label>
 <label>Modo noche <input type="checkbox" id="c-noche"></label>
 <label>La noche empieza <select id="c-desde"></select></label>
 <label>La noche termina <select id="c-hasta"></select></label>
+<h3>Fotos (máximo 10)</h3>
+<p>Se alternan con las ventanas y se guardan solo en esta tablet, no en internet.</p>
+<div id="minis"></div>
+<label>Agregar fotos <input type="file" id="c-fotos" accept="image/*" multiple></label>
+<div id="fotos-aviso"></div>
 <div class="acciones">
 <button type="button" class="principal" id="b-guardar">Guardar</button>
 <button type="button" id="b-cancelar">Cancelar</button>
 </div>
 <p style="margin-top:16px">Datos del clima de <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Recetas y fotos de <a href="https://www.themealdb.com/">TheMealDB</a>.</p>
 </div>
+</div>
+<div id="alarmas">
+<div class="panel">
+<h2>Alarmas</h2>
+<p>Suenan solo con esta pantalla abierta y la tablet encendida. Sube el volumen.</p>
+<div id="al-lista"></div>
+<div class="nueva">
+<select id="al-h" aria-label="Hora"></select>
+<select id="al-m" aria-label="Minutos"></select>
+<select id="al-rep" aria-label="Repetir"><option value="diario">Todos los días</option><option value="laboral">Lunes a viernes</option><option value="finde">Sábado y domingo</option><option value="una">Una sola vez</option></select>
+<button type="button" class="principal" id="al-agregar">Agregar</button>
+</div>
+<div class="acciones">
+<button type="button" class="principal" id="al-cerrar">Listo</button>
+<button type="button" id="al-probar">Probar sonido</button>
+</div>
+</div>
+</div>
+<div id="sonando">
+<div id="son-titulo">Alarma</div>
+<div id="son-hora"></div>
+<button type="button" class="principal" id="son-apagar">Apagar</button>
+<button type="button" id="son-posponer">Posponer 10 min</button>
 </div>
 <script>
 "use strict";
@@ -182,7 +275,7 @@ var RECETAS = [
 ];
 function leer(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var cfg = Object.assign({ciudad:null,unidad:"f",reloj:"12",seg:20,mundo:false,noche:true,desde:22,hasta:7}, leer("pantalla.cfg")||{});
+var cfg = Object.assign({ciudad:null,unidad:"f",reloj:"12",seg:20,anim:"todas",fondo:true,mundo:false,noche:true,desde:22,hasta:7}, leer("pantalla.cfg")||{});
 var clima = null, mundo = null, fijada = false, actual = 0, cambio = Date.now(), despiertaHasta = 0;
 var iReceta = Math.floor(Math.random()*RECETAS.length);
 function $(id){return document.getElementById(id)}
@@ -313,7 +406,16 @@ document.querySelector("#v-mundo .cuerpo").scrollTop=0;
 function vistas(){
 var v=["v-inicio","v-horas","v-dias","v-receta"];
 if(cfg.mundo && mundo) v.push("v-mundo");
-return v;
+if(!fotos.length) return v;
+var conFotos=[]; v.forEach(function(id,i){conFotos.push(id,"v-foto"+i)});
+return conFotos;
+}
+var EFECTOS=["deslizar","desvanecer","zoom","voltear","cubo","subir","girar","cortina"];
+var turno=0, enPantalla=null, animados=[], finAnim=0;
+function limpiar(){
+clearTimeout(finAnim);
+animados.forEach(function(s){EFECTOS.forEach(function(e){s.classList.remove("e-"+e)});s.classList.remove("entra","sale")});
+animados=[];
 }
 var lugar={}, arrastre=null, arrastrado=false;
 function colocar(dx,animar){
@@ -330,15 +432,28 @@ s.style.transform="translateX(calc("+o*100+"% + "+dx+"px))";
 lugar[s.id]=o;
 });
 }
-function mostrar(n){
+function mostrar(n,solo){
 var v=vistas(); actual=((n%v.length)+v.length)%v.length; cambio=Date.now();
-colocar(0,true);
+limpiar();
+var antes=enPantalla, ahora=$(v[actual]), efecto="deslizar";
+if(solo) efecto=cfg.anim==="todas"?EFECTOS[turno++%EFECTOS.length]:cfg.anim;
+enPantalla=ahora;
+if(efecto==="deslizar"||!antes||antes===ahora) colocar(0,true);
+else{
+colocar(0,false);
+antes.classList.add("sale","e-"+efecto); ahora.classList.add("entra","e-"+efecto);
+animados=[antes,ahora]; finAnim=setTimeout(limpiar,950);
+}
+if(fotos.length){
+if(ahora.classList.contains("foto")) puntero=Number(ahora.getAttribute("data-k"))+1;
+else ponerFoto(actual/2,puntero);
+}
 var p=$("puntos"); p.textContent=""; v.forEach(function(_,i){p.appendChild(el("i",undefined,i===actual?"on":""))});
 pintarReloj();
 }
 function siguiente(){
-mostrar(actual+1);
-if(actual===1){iReceta++;pintarReceta();pedirMundo()}
+mostrar(actual+1,true);
+if(vistas()[actual]==="v-horas"){iReceta++;pintarReceta();pedirMundo()}
 }
 function fijar(si){fijada=si;cambio=Date.now();$("b-fijar").classList.toggle("activo",si);$("b-fijar").textContent=si?"Fijada":"Fijar"}
 var zona=$("principal");
@@ -352,6 +467,7 @@ var dx=e.clientX-arrastre.x, dy=e.clientY-arrastre.y;
 if(!arrastre.activo){
 if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)) return;
 arrastre.activo=arrastrado=true;
+limpiar();
 try{zona.setPointerCapture(e.pointerId)}catch(x){}
 }
 arrastre.dx=dx; colocar(dx,false);
@@ -379,7 +495,7 @@ var borrador=null;
 function abrirAjustes(){
 borrador=cfg.ciudad;
 $("c-unidad").value=cfg.unidad; $("c-reloj").value=cfg.reloj; $("c-seg").value=cfg.seg;
-$("c-mundo").checked=cfg.mundo; $("c-noche").checked=cfg.noche;
+$("c-anim").value=cfg.anim; $("c-fondo").checked=cfg.fondo; $("fotos-aviso").textContent=""; $("c-mundo").checked=cfg.mundo; $("c-noche").checked=cfg.noche;
 $("c-desde").value=cfg.desde; $("c-hasta").value=cfg.hasta;
 $("q").value=""; $("resultados").textContent="";
 $("elegida").textContent=borrador?"Ciudad elegida: "+borrador.nombre:"Todavía no has elegido ciudad.";
@@ -409,7 +525,7 @@ caja.appendChild(b);
 $("b-guardar").addEventListener("click",function(){
 if(!borrador){$("elegida").textContent="Primero busca y toca tu ciudad.";return}
 if(borrador!==cfg.ciudad || $("c-unidad").value!==cfg.unidad) clima=null;
-cfg={ciudad:borrador,unidad:$("c-unidad").value,reloj:$("c-reloj").value,seg:Number($("c-seg").value),
+cfg={ciudad:borrador,unidad:$("c-unidad").value,reloj:$("c-reloj").value,seg:Number($("c-seg").value),anim:$("c-anim").value,fondo:$("c-fondo").checked,
 mundo:$("c-mundo").checked,noche:$("c-noche").checked,desde:Number($("c-desde").value),hasta:Number($("c-hasta").value)};
 guardar("pantalla.cfg",cfg);
 $("ajustes").classList.remove("on");
@@ -423,15 +539,334 @@ navigator.wakeLock.request("screen").then(function(b){bloqueo=b}).catch(function
 }
 document.addEventListener("visibilitychange",function(){sinDormir();if(document.visibilityState==="visible")pedirClima()});
 document.addEventListener("click",function(){if(!bloqueo||bloqueo.released)sinDormir()});
+/* Fotos: se guardan en la tablet (IndexedDB) */
+var fotos=[], puntero=0;
+function bd(modo,accion){
+return new Promise(function(ok,mal){
+var p=indexedDB.open("pantalla",1);
+p.onupgradeneeded=function(){p.result.createObjectStore("fotos",{autoIncrement:true})};
+p.onerror=function(){mal(p.error)};
+p.onsuccess=function(){
+var db=p.result, t=db.transaction("fotos",modo), r=accion(t.objectStore("fotos"));
+t.oncomplete=function(){db.close();ok(r.result)};
+t.onabort=t.onerror=function(){db.close();mal(t.error)};
+};
+});
+}
+function ponerFoto(ranura,k){
+if(!fotos.length) return;
+var j=k%fotos.length, caja=$("v-foto"+ranura);
+caja.firstChild.src=fotos[j].url; caja.setAttribute("data-k",j);
+}
+function cargarFotos(){
+var llaves;
+return bd("readonly",function(a){return a.getAllKeys()}).then(function(k){
+llaves=k; return bd("readonly",function(a){return a.getAll()});
+}).then(function(datos){
+var viejas=fotos;
+fotos=datos.map(function(b,i){return {id:llaves[i],url:URL.createObjectURL(b)}});
+for(var i=0;i<5;i++) ponerFoto(i,i);
+viejas.forEach(function(f){URL.revokeObjectURL(f.url)});
+puntero=0; pintarMinis(); mostrar(0);
+}).catch(function(){$("fotos-aviso").textContent="Este navegador no deja guardar fotos."});
+}
+function pintarMinis(){
+var caja=$("minis"); caja.textContent="";
+fotos.forEach(function(f){
+var d=el("div",undefined,"mini"), img=el("img"), x=el("button","✕");
+img.src=f.url; img.alt=""; x.type="button"; x.setAttribute("aria-label","Quitar foto");
+x.addEventListener("click",function(){bd("readwrite",function(a){return a.delete(f.id)}).then(cargarFotos)});
+d.appendChild(img); d.appendChild(x); caja.appendChild(d);
+});
+}
+function reducir(archivo){
+return new Promise(function(ok,mal){
+var url=URL.createObjectURL(archivo), img=new Image();
+img.onload=function(){
+var f=Math.min(1,1024/Math.max(img.width,img.height)), c=document.createElement("canvas");
+c.width=Math.round(img.width*f); c.height=Math.round(img.height*f);
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+URL.revokeObjectURL(url);
+c.toBlob(function(b){if(b)ok(b);else mal()},"image/jpeg",.85);
+};
+img.onerror=function(){URL.revokeObjectURL(url);mal()};
+img.src=url;
+});
+}
+$("c-fotos").addEventListener("change",function(){
+var campo=this, elegidas=Array.prototype.slice.call(campo.files), libres=Math.max(0,10-fotos.length), fallos=0;
+if(!elegidas.length) return;
+$("fotos-aviso").textContent="Guardando…";
+elegidas.slice(0,libres).reduce(function(cadena,archivo){
+return cadena.then(function(){
+return reducir(archivo).then(function(b){return bd("readwrite",function(a){return a.add(b)})}).catch(function(){fallos++});
+});
+},Promise.resolve()).then(function(){
+campo.value=""; return cargarFotos();
+}).then(function(){
+var aviso=fotos.length+" de 10 fotos guardadas.";
+if(elegidas.length>libres) aviso+=" El máximo es 10; no agregué "+(elegidas.length-libres)+".";
+if(fallos) aviso+=" No pude abrir "+fallos+".";
+$("fotos-aviso").textContent=aviso;
+});
+});
+
+/* Alarmas */
+var alarmas=leer("pantalla.alarmas")||[], posponer=leer("pantalla.posponer")||0;
+var audio=null, sirena=null, sonandoDesde=0;
+function toca(dia,rep){
+if(rep==="laboral") return dia>=1&&dia<=5;
+if(rep==="finde") return dia===0||dia===6;
+return true;
+}
+function proxima(a,desde){
+for(var i=0;i<9;i++){
+var t=new Date(desde); t.setDate(t.getDate()+i); t.setHours(a.h,a.m,0,0);
+if(t.getTime()>=desde && toca(t.getDay(),a.rep)) return t.getTime();
+}
+return 0;
+}
+function armar(a){
+var t=proxima(a,Date.now()-120000);
+a.on=true; a.ultima=t<=Date.now()?t:0;
+}
+function horaAlarma(d){var p=partesHora(d);return (p.t+" "+p.s).trim()}
+function revisarAlarmas(){
+var ahora=Date.now(), suena=false;
+alarmas.forEach(function(a){
+if(!a.on) return;
+var t=proxima(a,ahora-120000);
+if(t && t<=ahora && t!==a.ultima){a.ultima=t; suena=true; if(a.rep==="una") a.on=false}
+});
+if(posponer && ahora>=posponer){
+if(ahora-posponer<600000) suena=true;
+posponer=0; guardar("pantalla.posponer",0);
+}
+if(suena){guardar("pantalla.alarmas",alarmas); sonar()}
+}
+function pintarProxima(){
+var ahora=Date.now(), min=0;
+alarmas.forEach(function(a){
+if(!a.on) return;
+var t=proxima(a,ahora); if(t && (!min||t<min)) min=t;
+});
+if(posponer>ahora && (!min||posponer<min)) min=posponer;
+var texto="";
+if(min){
+var d=new Date(min);
+texto="⏰ "+(min-ahora>86400000?d.toLocaleDateString("es-US",{weekday:"long"})+" ":"")+horaAlarma(d);
+if(audio && audio.state!=="running") texto+=" · toca la pantalla para activar el sonido";
+}
+$("prox").textContent=texto;
+}
+function despertarAudio(){
+try{
+var C=window.AudioContext||window.webkitAudioContext;
+if(!audio) audio=new C();
+if(audio.state!=="running") audio.resume();
+}catch(e){}
+}
+function pitidos(volumen){
+if(!audio) return;
+var t=audio.currentTime;
+for(var i=0;i<4;i++){
+var o=audio.createOscillator(), g=audio.createGain(), ini=t+i*.18;
+o.type="square"; o.frequency.value=i%2?1175:880;
+g.gain.setValueAtTime(.0001,ini);
+g.gain.exponentialRampToValueAtTime(volumen,ini+.02);
+g.gain.exponentialRampToValueAtTime(.0001,ini+.14);
+o.connect(g); g.connect(audio.destination); o.start(ini); o.stop(ini+.16);
+}
+}
+function pasoAlarma(){
+var seg=(Date.now()-sonandoDesde)/1000;
+$("son-hora").textContent=partesHora(new Date()).t;
+$("son-titulo").textContent=audio&&audio.state!=="running"?"Alarma · toca la pantalla para oírla":"Alarma";
+pitidos(Math.min(1,.15+seg/30));
+if(seg>600) callar();
+}
+function sonar(){
+despertarAudio(); sonandoDesde=Date.now(); clearInterval(sirena);
+$("sonando").classList.add("on");
+sirena=setInterval(pasoAlarma,1200); pasoAlarma();
+}
+function callar(){
+clearInterval(sirena); sirena=null;
+$("sonando").classList.remove("on");
+despiertaHasta=Date.now()+60000; cambio=Date.now(); pintarReloj(); pintarProxima();
+}
+function guardarAlarmas(){guardar("pantalla.alarmas",alarmas); pintarAlarmas(); pintarProxima()}
+function pintarAlarmas(){
+var caja=$("al-lista"); caja.textContent="";
+var NOMBRES={diario:"Todos los días",laboral:"Lunes a viernes",finde:"Sábado y domingo",una:"Una sola vez"};
+if(!alarmas.length) caja.appendChild(el("p","Todavía no tienes alarmas."));
+alarmas.forEach(function(a,i){
+var fila=el("div",undefined,"alarma"), datos=el("div"), d=new Date(); d.setHours(a.h,a.m,0,0);
+datos.appendChild(el("b",horaAlarma(d))); datos.appendChild(el("span",NOMBRES[a.rep]));
+var si=el("button",a.on?"Activa":"Apagada",a.on?"activo":""), borrar=el("button","Borrar");
+si.type=borrar.type="button";
+si.addEventListener("click",function(){if(a.on) a.on=false; else armar(a); guardarAlarmas()});
+borrar.addEventListener("click",function(){alarmas.splice(i,1); guardarAlarmas()});
+fila.appendChild(datos); fila.appendChild(si); fila.appendChild(borrar); caja.appendChild(fila);
+});
+}
+for(var hh=0;hh<24;hh++){var oh=el("option",cfg.reloj==="24"?(hh<10?"0":"")+hh+" h":((hh%12)||12)+(hh<12?" a. m.":" p. m."));oh.value=hh;$("al-h").appendChild(oh)}
+for(var mm=0;mm<60;mm++){var om=el("option",":"+(mm<10?"0":"")+mm);om.value=mm;$("al-m").appendChild(om)}
+$("al-h").value=7; $("al-m").value=0;
+$("b-alarmas").addEventListener("click",function(){despertarAudio(); pintarAlarmas(); $("alarmas").classList.add("on")});
+$("al-cerrar").addEventListener("click",function(){$("alarmas").classList.remove("on"); cambio=Date.now()});
+$("al-agregar").addEventListener("click",function(){
+var a={h:Number($("al-h").value),m:Number($("al-m").value),rep:$("al-rep").value};
+armar(a); alarmas.push(a); posponer=posponer||0;
+alarmas.sort(function(x,y){return x.h*60+x.m-y.h*60-y.m});
+guardarAlarmas();
+});
+$("al-probar").addEventListener("click",function(){despertarAudio(); pitidos(.6)});
+$("son-apagar").addEventListener("click",function(){posponer=0; guardar("pantalla.posponer",0); callar()});
+$("son-posponer").addEventListener("click",function(){posponer=Date.now()+600000; guardar("pantalla.posponer",posponer); callar()});
+document.addEventListener("pointerdown",despertarAudio);
+if(alarmas.length) despertarAudio();
+cargarFotos();
+/* Fondo animado del reloj, según el clima */
+var lienzo=$("cielo"), pincel=lienzo.getContext("2d"), escena="", cielo=null, cuadroAnterior=0;
+var COLORES={
+"despejado-dia":["#1560b0","#3f97d8"],"parcial-dia":["#245f9e","#5f98c6"],"nublado-dia":["#44525f","#72808e"],
+"niebla-dia":["#515b65","#848c94"],"lluvia-dia":["#263548","#4d6076"],"tormenta-dia":["#1b2132","#3f445e"],"nieve-dia":["#4a617e","#8098b4"],
+"despejado-noche":["#040818","#182652"],"parcial-noche":["#081026","#243458"],"nublado-noche":["#131823","#303848"],
+"niebla-noche":["#181d26","#404752"],"lluvia-noche":["#080e18","#222f45"],"tormenta-noche":["#08080f","#282340"],"nieve-noche":["#101930","#384768"]};
+function tipoCielo(){
+if(!clima) return "";
+var c=clima.current.weather_code, t;
+if(c===0) t="despejado";
+else if(c<=2) t="parcial";
+else if(c===3) t="nublado";
+else if(c<=48) t="niebla";
+else if(c>=95) t="tormenta";
+else if((c>=71&&c<=77)||c===85||c===86) t="nieve";
+else t="lluvia";
+return t+(clima.current.is_day?"-dia":"-noche");
+}
+function azar(a,b){return a+Math.random()*(b-a)}
+function varios(n,crear){var r=[];for(var i=0;i<n;i++) r.push(crear(i));return r}
+function lienzoNuevo(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function mancha(x,cx,cy,r,rgb,alfa){
+var g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+g.addColorStop(0,"rgba("+rgb+","+alfa+")"); g.addColorStop(.65,"rgba("+rgb+","+alfa*.6+")"); g.addColorStop(1,"rgba("+rgb+",0)");
+x.fillStyle=g; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill();
+}
+function hacerNube(rgb){
+var c=lienzoNuevo(280,150), x=c.getContext("2d");
+[[70,95,52],[125,70,66],[185,88,56],[105,100,50],[160,100,48],[225,104,42],[45,108,36]].forEach(function(b){mancha(x,b[0],b[1],b[2],rgb,.55)});
+return c;
+}
+function montarCielo(){
+var w=lienzo.width=lienzo.clientWidth, h=lienzo.height=lienzo.clientHeight;
+var p=escena.split("-"), tipo=p[0], noche=p[1]==="noche", base=Math.min(w,h);
+var fondo=pincel.createLinearGradient(0,0,0,h);
+fondo.addColorStop(0,COLORES[escena][0]); fondo.addColorStop(1,COLORES[escena][1]);
+var nNubes={despejado:noche?0:1,parcial:4,nublado:9,lluvia:7,tormenta:8,nieve:5,niebla:0}[tipo];
+var tono=tipo==="tormenta"?"105,110,135":tipo==="lluvia"?(noche?"100,115,140":"150,165,185"):noche?"125,140,175":tipo==="nublado"?"188,198,212":tipo==="nieve"?"205,218,236":"245,249,255";
+var gotas={lluvia:110,tormenta:150,nieve:90}[tipo]||0;
+cielo={tipo:tipo,noche:noche,fondo:fondo,w:w,h:h,base:base,rayo:0,proximoRayo:2,
+nube:nNubes?hacerNube(tono):null,
+nubes:varios(nNubes,function(i){return {x:(i+Math.random())/nNubes*(w+200)-200,y:azar(-.12,tipo==="parcial"||tipo==="despejado"?.22:.45)*h,e:azar(.7,1.5)*base/420,v:azar(6,18)}}),
+gotas:varios(gotas,function(){return {x:Math.random()*w*1.15,y:Math.random()*h,v:tipo==="nieve"?azar(25,70):azar(420,640),l:tipo==="nieve"?azar(1.2,3.6):azar(10,22),f:Math.random()*7}}),
+estrellas:varios(noche&&(tipo==="despejado"||tipo==="parcial")?80:0,function(){return {x:Math.random()*w,y:Math.random()*h*.85,r:azar(.5,1.7),v:azar(.6,2.4),f:Math.random()*7}}),
+bandas:varios(tipo==="niebla"?7:0,function(i){return {x:azar(-w,w),y:(i+.3)/7*h,v:azar(8,22)*(i%2?1:-1),a:azar(.14,.3)}}),
+brillo:null, banda:null};
+if(tipo==="despejado"||tipo==="parcial"){
+var g=lienzoNuevo(300,300), x=g.getContext("2d");
+mancha(x,150,150,150,noche?"190,205,255":"255,214,120",noche?.28:.6);
+cielo.brillo=g;
+}
+if(tipo==="niebla"){
+var n=lienzoNuevo(400,100), y=n.getContext("2d");
+y.scale(4,1); mancha(y,50,50,50,noche?"170,180,195":"225,230,235",1);
+cielo.banda=n;
+}
+}
+function astro(t){
+var c=cielo, x=c.w*.85, y=c.h*.12, r=c.base*.068, lado=c.base*.62*(1+.05*Math.sin(t*1.4));
+pincel.drawImage(c.brillo,x-lado/2,y-lado/2,lado,lado);
+if(c.noche){
+pincel.save(); pincel.translate(x-r*1.3,y-r*1.3); pincel.scale(r/20,r/20);
+pincel.fillStyle="#e8ecff"; pincel.fill(new Path2D("M40 12a20 20 0 1 0 12 34A18 18 0 0 1 40 12z")); pincel.restore();
+return;
+}
+pincel.save(); pincel.translate(x,y); pincel.rotate(t*.12); pincel.strokeStyle="rgba(255,220,130,.55)"; pincel.lineWidth=r*.2; pincel.lineCap="round";
+for(var i=0;i<10;i++){pincel.rotate(Math.PI/5); pincel.beginPath(); pincel.moveTo(0,r*1.45); pincel.lineTo(0,r*(i%2?1.9:2.25)); pincel.stroke()}
+pincel.fillStyle="#ffd166"; pincel.beginPath(); pincel.arc(0,0,r,0,7); pincel.fill(); pincel.restore();
+}
+function dibujarCielo(t,dt){
+var c=cielo, w=c.w, h=c.h;
+pincel.fillStyle=c.fondo; pincel.fillRect(0,0,w,h);
+pincel.fillStyle="#fff";
+c.estrellas.forEach(function(e){pincel.globalAlpha=.25+.7*Math.abs(Math.sin(t*e.v+e.f)); pincel.beginPath(); pincel.arc(e.x,e.y,e.r,0,7); pincel.fill()});
+pincel.globalAlpha=1;
+if(c.brillo) astro(t);
+pincel.globalAlpha=c.tipo==="parcial"||c.tipo==="despejado"?(c.noche?.3:.55):(c.noche?.5:.5);
+c.nubes.forEach(function(n){
+n.x+=n.v*dt; var ancho=280*n.e; if(n.x>w) n.x=-ancho;
+pincel.drawImage(c.nube,n.x,n.y,ancho,150*n.e);
+});
+pincel.globalAlpha=1;
+c.bandas.forEach(function(b){
+b.x+=b.v*dt; if(b.x>w) b.x=-w*1.4; if(b.x<-w*1.4) b.x=w;
+pincel.globalAlpha=b.a; pincel.drawImage(c.banda,b.x,b.y-h*.11,w*1.4,h*.22);
+});
+pincel.globalAlpha=1;
+if(c.tipo==="nieve"){
+pincel.fillStyle="rgba(255,255,255,.85)"; pincel.beginPath();
+c.gotas.forEach(function(g){g.y+=g.v*dt; g.x+=Math.sin(t+g.f)*14*dt; if(g.y>h){g.y=-4;g.x=Math.random()*w} pincel.moveTo(g.x+g.l,g.y); pincel.arc(g.x,g.y,g.l,0,7)});
+pincel.fill();
+}else if(c.gotas.length){
+pincel.strokeStyle="rgba(185,210,255,.5)"; pincel.lineWidth=1.6; pincel.beginPath();
+c.gotas.forEach(function(g){g.y+=g.v*dt; g.x-=g.v*dt*.14; if(g.y>h){g.y=-g.l;g.x=Math.random()*w*1.15} pincel.moveTo(g.x,g.y); pincel.lineTo(g.x-g.l*.14,g.y+g.l)});
+pincel.stroke();
+}
+if(c.tipo==="tormenta"){
+c.proximoRayo-=dt;
+if(c.proximoRayo<=0){
+c.proximoRayo=azar(3,8); c.rayo=1;
+var x=azar(.12,.88)*w, y=0; c.trazo=[[x,y]];
+while(y<h*.55){y+=azar(.05,.11)*h; x+=azar(-.06,.06)*w; c.trazo.push([x,y])}
+}
+if(c.rayo>0){
+pincel.fillStyle="rgba(215,220,255,"+(c.rayo*.3)+")"; pincel.fillRect(0,0,w,h);
+if(c.rayo>.45){
+pincel.strokeStyle="rgba(255,250,215,.95)"; pincel.lineWidth=3; pincel.beginPath();
+c.trazo.forEach(function(q,i){if(i) pincel.lineTo(q[0],q[1]); else pincel.moveTo(q[0],q[1])});
+pincel.stroke();
+}
+c.rayo-=dt*2.6;
+}
+}
+}
+function animarCielo(ms){
+requestAnimationFrame(animarCielo);
+if(ms-cuadroAnterior<32) return;
+var dt=Math.min(.1,(ms-cuadroAnterior)/1000); cuadroAnterior=ms;
+var tipo=cfg.fondo?tipoCielo():"";
+if(!tipo){if(escena){escena=""; pincel.clearRect(0,0,lienzo.width,lienzo.height)} return}
+if(document.hidden||sirena||$("noche").classList.contains("on")||$("ajustes").classList.contains("on")||$("alarmas").classList.contains("on")) return;
+if(tipo!==escena||lienzo.clientWidth!==lienzo.width||lienzo.clientHeight!==lienzo.height){
+if(!lienzo.clientWidth||!lienzo.clientHeight) return;
+escena=tipo; montarCielo();
+}
+dibujarCielo(ms/1000,dt);
+}
 var previo=leer("pantalla.clima");
 if(previo&&cfg.ciudad&&previo.lat===cfg.ciudad.lat&&previo.lon===cfg.ciudad.lon&&previo.unidad===cfg.unidad&&Date.now()-previo.hora<3*3600000) clima=previo.datos;
+requestAnimationFrame(animarCielo);
 pintarReceta(); mostrar(0); pintarClima(); pedirClima(); pedirMundo(); sinDormir();
 if(!cfg.ciudad) abrirAjustes();
 setInterval(function(){
 pintarReloj();
 if(arrastre && Date.now()-arrastre.t>15000){arrastre=null;colocar(0,true)}
 var id=vistas()[actual], dura=cfg.seg*(id==="v-receta"||id==="v-mundo"?2:1)*1000;
-if(!fijada && !arrastre && !$("ajustes").classList.contains("on") && Date.now()-cambio>=dura) siguiente();
+revisarAlarmas(); pintarProxima();
+var ocupada=sirena||$("ajustes").classList.contains("on")||$("alarmas").classList.contains("on");
+if(!fijada && !arrastre && !ocupada && Date.now()-cambio>=dura) siguiente();
 },1000);
 setInterval(pedirClima,15*60000);
 </script>
