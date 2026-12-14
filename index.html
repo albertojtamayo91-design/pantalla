@@ -14,61 +14,52 @@ body[data-momento="manana"] #fondo{background:linear-gradient(150deg,#1d3461,#4a
 body[data-momento="dia"] #fondo{background:linear-gradient(150deg,#0f3d6e,#1b6aa5 60%,#2a8c9e)}
 body[data-momento="tarde"] #fondo{background:linear-gradient(150deg,#2a1f55,#7a3b6b 58%,#b85c3c)}
 body[data-momento="noche"] #fondo{background:linear-gradient(150deg,#070b19,#111a38 60%,#1d2450)}
-#app{position:relative;display:flex;flex-direction:column;height:100%;padding:2.2vmin 3.5vmin}
-header{display:flex;align-items:center;justify-content:space-between;min-height:54px}
-#mini{font-size:20px;opacity:.9;font-weight:600}
-.botones{display:flex;gap:10px;margin-left:auto}
-button{font:inherit;color:inherit;background:rgba(255,255,255,.13);border:0;border-radius:999px;padding:10px 18px;font-size:16px;min-height:44px;cursor:pointer}
+#app{position:relative;display:flex;height:100%}
+#fijo{flex:0 0 57%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+#saludo{font-size:5.5vmin;opacity:.8}
+#hora{line-height:1;font-weight:250;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sufijo{font-size:6vmin;font-weight:600;color:#ffe29a;margin-bottom:2vmin}
+#fecha{font-size:5.4vmin}
+#estado{position:absolute;left:14px;bottom:8px;font-size:12px;opacity:.55}
+#lateral{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:rgba(0,0,0,.22);padding:8px 12px}
+.botones{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}
+button{font:inherit;color:inherit;background:rgba(255,255,255,.13);border:0;border-radius:999px;padding:8px 16px;font-size:15px;min-height:40px;cursor:pointer}
 button.activo{background:#ffd166;color:#201a05;font-weight:700}
-main{flex:1;min-height:0;position:relative}
-.vista{display:none;position:absolute;top:0;left:0;right:0;bottom:0}
-.vista.visible{display:flex;animation:entra .6s ease}
-@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.65;min-height:18px;gap:12px}
+main{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y}
+.vista{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden;touch-action:pan-y}
+.vista.anim{transition:transform .35s ease,visibility .35s}
+.vista.cerca{visibility:visible}
+footer{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;opacity:.6;padding-top:8px}
 #puntos{display:flex;gap:8px}
 #puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
 #puntos i.on{background:#fff}
-#v-inicio{align-items:center;justify-content:space-between;gap:4vw}
-.reloj{flex:1.25;min-width:0}
-#saludo{font-size:4.6vmin;opacity:.85}
-#hora{font-size:27vmin;line-height:1;font-weight:250;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#hora small{font-size:.22em;font-weight:500;margin-left:.3em;letter-spacing:0}
-#fecha{font-size:5.4vmin}
-.ahora{flex:1;min-width:0;text-align:center;background:rgba(255,255,255,.09);border-radius:28px;padding:3vmin}
-.ahora svg{width:22vmin;height:22vmin}
-#temp{font-size:15vmin;line-height:1.05;font-weight:300}
+#v-inicio{align-items:center;text-align:center}
+#v-inicio svg{width:24vmin;height:24vmin}
+#temp{font-size:17vmin;line-height:1.05;font-weight:300}
 #desc{font-size:4.6vmin}
-#maxmin,#ciudad{font-size:3.6vmin;opacity:.85}
-#consejo{margin-top:1.5vmin;font-size:3.6vmin;color:#ffe29a}
-#v-pronostico{flex-direction:column;justify-content:center;gap:3vmin}
-h2{font-size:5.2vmin;font-weight:600}
-.fila{display:flex;gap:1.6vmin}
-.caja{flex:1;min-width:0;background:rgba(255,255,255,.1);border-radius:20px;text-align:center;padding:2vmin .5vmin}
-.caja b{display:block;font-size:3.8vmin;font-weight:600;white-space:nowrap}
-.caja svg{width:11vmin;height:11vmin}
-.caja span{display:block;font-size:3.6vmin}
+#maxmin,#ciudad{font-size:4vmin;opacity:.85}
+#consejo{margin-top:2vmin;font-size:4vmin;color:#ffe29a}
+h2{font-size:5vmin;font-weight:600;margin-bottom:2vmin}
+#pron-horas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vmin}
+.caja{background:rgba(255,255,255,.1);border-radius:18px;text-align:center;padding:2vmin .5vmin}
+.caja b{display:block;font-size:3.6vmin;font-weight:600;white-space:nowrap}
+.caja svg{width:12vmin;height:12vmin}
+.caja span{display:block;font-size:4.6vmin}
 .caja em{display:block;font-style:normal;font-size:3vmin;color:#a8d8ff}
-.receta{flex-direction:column;min-height:0}
-.receta h2{line-height:1.15}
-.meta{font-size:17px;opacity:.8;margin:2px 0 10px}
-.cols{flex:1;min-height:0;display:flex;gap:22px}
-.cols>div{background:rgba(0,0,0,.24);border-radius:20px;padding:14px 18px;overflow:auto;-webkit-overflow-scrolling:touch}
-.ing{flex:1}
-.pasos{flex:1.6}
-h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#ffe29a;margin-bottom:6px}
-ul,ol{padding-left:20px;font-size:18px;line-height:1.45}
+.dia{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.1);border-radius:16px;padding:1vmin 3vmin;margin-bottom:1.4vmin}
+.dia b{width:3em;font-size:4.2vmin}
+.dia svg{width:10vmin;height:10vmin;display:block}
+.dia span{font-size:4.4vmin}
+.dia em{font-style:normal;font-size:3vmin;color:#a8d8ff;width:6em;text-align:right}
+.plato{flex:0 0 42%;position:relative;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.3) center/cover no-repeat}
+.titulo{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.titulo h2{font-size:5vmin;line-height:1.15;margin:0}
+.titulo div{font-size:14px;color:#ffe29a;margin-top:3px}
+.cuerpo{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 4px 0}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#ffe29a;margin:8px 0 4px}
+ul,ol{padding-left:20px;font-size:17px;line-height:1.4}
 ol li{margin-bottom:6px}
-.foto{flex:1;min-width:0;border-radius:20px;background:rgba(0,0,0,.24) center/cover no-repeat}
-#m-pasos{white-space:pre-line;font-size:17px;line-height:1.45}
-.enlinea{margin-left:12px;font-size:14px;min-height:34px;padding:6px 14px}
-#v-receta{gap:16px}
-.plato{flex:0 0 36%;position:relative;border-radius:22px;overflow:hidden;background:rgba(0,0,0,.3) center/cover no-repeat}
-.titulo{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.86))}
-.titulo h2{font-size:4.8vmin;line-height:1.15}
-#r-meta{font-size:15px;color:#ffe29a;margin-top:4px}
-#v-receta .cols{min-width:0;gap:12px}
-#v-receta .cols>div{padding:12px 14px}
-#v-receta ul,#v-receta ol{font-size:16px;line-height:1.4;padding-left:18px}
+#m-pasos{white-space:pre-line;font-size:16px;line-height:1.4}
 #noche{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:5;align-items:center;justify-content:center;flex-direction:column;color:#5a6076}
 #noche.on{display:flex}
 #n-hora{font-size:24vmin;font-weight:200;font-variant-numeric:tabular-nums}
@@ -90,75 +81,58 @@ input[type=checkbox]{width:26px;min-height:26px}
 .acciones .principal{background:#ffd166;color:#201a05;font-weight:700}
 a{color:#a8d8ff}
 @media (orientation:portrait){
-#v-inicio{flex-direction:column;justify-content:center;text-align:center}
-.reloj,.ahora{flex:none;width:100%}
-.cols{flex-direction:column;gap:12px}
-.ing,.pasos{flex:1;min-height:0}
-.foto{flex:none;height:28vh}
-#v-receta{flex-direction:column;gap:12px}
-.plato{flex:0 0 27%}
-#v-receta ul,#v-receta ol{font-size:15px;line-height:1.35}
-#pron-horas,#pron-dias{flex-wrap:wrap}
-#pron-horas .caja,#pron-dias .caja{flex:1 0 30%}
+#app{flex-direction:column}
+#fijo{flex:0 0 38%}
+#estado{bottom:auto;top:6px;left:10px}
 }
 </style>
 </head>
 <body data-momento="dia">
 <div id="fondo"></div>
 <div id="app">
-<header>
-<div id="mini"></div>
+<section id="fijo">
+<div id="saludo"></div>
+<div id="hora"></div>
+<div id="sufijo"></div>
+<div id="fecha"></div>
+<span id="estado"></span>
+</section>
+<aside id="lateral">
 <div class="botones">
 <button id="b-fijar" type="button">Fijar</button>
 <button id="b-ajustes" type="button">Ajustes</button>
 </div>
-</header>
 <main id="principal">
 <section class="vista" id="v-inicio">
-<div class="reloj">
-<div id="saludo"></div>
-<div id="hora"></div>
-<div id="fecha"></div>
-</div>
-<div class="ahora">
 <div id="icono"></div>
 <div id="temp">--°</div>
 <div id="desc">Cargando el clima…</div>
 <div id="maxmin"></div>
 <div id="ciudad"></div>
 <div id="consejo"></div>
-</div>
 </section>
-<section class="vista" id="v-pronostico">
+<section class="vista" id="v-horas">
 <h2>Próximas horas</h2>
-<div class="fila" id="pron-horas"></div>
+<div id="pron-horas"></div>
+</section>
+<section class="vista" id="v-dias">
 <h2>Próximos días</h2>
-<div class="fila" id="pron-dias"></div>
+<div id="pron-dias"></div>
 </section>
 <section class="vista" id="v-receta">
-<div class="plato" id="r-foto">
-<div class="titulo"><h2 id="r-nombre"></h2><div id="r-meta"></div></div>
-</div>
-<div class="cols">
-<div class="ing"><h3>Ingredientes</h3><ul id="r-ing"></ul></div>
-<div class="pasos"><h3>Preparación</h3><ol id="r-pasos"></ol></div>
-</div>
+<div class="plato" id="r-foto"><div class="titulo"><h2 id="r-nombre"></h2><div id="r-meta"></div></div></div>
+<div class="cuerpo"><h3>Ingredientes</h3><ul id="r-ing"></ul><h3>Preparación</h3><ol id="r-pasos"></ol></div>
 </section>
-<section class="vista receta" id="v-mundo">
-<h2 id="m-nombre"></h2>
-<div class="meta"><span id="m-meta"></span><button type="button" class="enlinea" id="b-pasos">Ver pasos</button></div>
-<div class="cols">
-<div class="foto" id="m-foto"></div>
-<div class="ing"><h3>Ingredientes (en inglés)</h3><ul id="m-ing"></ul></div>
-<div class="pasos" id="m-caja" hidden><h3>Preparación (en inglés)</h3><div id="m-pasos"></div></div>
-</div>
+<section class="vista" id="v-mundo">
+<div class="plato" id="m-foto"><div class="titulo"><h2 id="m-nombre"></h2><div id="m-meta"></div></div></div>
+<div class="cuerpo"><h3>Ingredientes (en inglés)</h3><ul id="m-ing"></ul><h3>Preparación (en inglés)</h3><div id="m-pasos"></div></div>
 </section>
 </main>
 <footer>
-<span id="estado"></span>
 <span id="puntos"></span>
 <span>Clima: Open-Meteo · Recetas y fotos: TheMealDB</span>
 </footer>
+</aside>
 </div>
 <div id="noche"><div id="n-hora"></div><div id="n-temp"></div></div>
 <div id="ajustes">
@@ -173,7 +147,7 @@ a{color:#a8d8ff}
 <div id="elegida"></div>
 <label>Temperatura <select id="c-unidad"><option value="f">°F</option><option value="c">°C</option></select></label>
 <label>Reloj <select id="c-reloj"><option value="12">12 horas</option><option value="24">24 horas</option></select></label>
-<label>Segundos por pantalla <select id="c-seg"><option>10</option><option>20</option><option>30</option><option>60</option></select></label>
+<label>Segundos por sección <select id="c-seg"><option>10</option><option>20</option><option>30</option><option>60</option></select></label>
 <label>Más recetas al azar (en inglés) <input type="checkbox" id="c-mundo"></label>
 <label>Modo noche <input type="checkbox" id="c-noche"></label>
 <label>La noche empieza <select id="c-desde"></select></label>
@@ -245,15 +219,21 @@ return cfg.desde>cfg.hasta ? (h>=cfg.desde||h<cfg.hasta) : (h>=cfg.desde&&h<cfg.
 }
 function pintarReloj(){
 var d=new Date(), h=d.getHours(), p=partesHora(d);
-$("hora").textContent=p.t; if(p.s) $("hora").appendChild(el("small",p.s));
-$("fecha").textContent=mayus(d.toLocaleDateString("es-US",{weekday:"long",day:"numeric",month:"long"}));
+var t = clima ? Math.round(clima.current.temperature_2m)+"°" : "";
+if($("hora").textContent!==p.t){$("hora").textContent=p.t;ajustarHora()}
+$("sufijo").textContent=p.s;
+$("fecha").textContent=mayus(d.toLocaleDateString("es-US",{weekday:"long",day:"numeric",month:"long"}))+(t?" · "+t:"");
 $("saludo").textContent=h>=5&&h<12?"Buenos días":h>=12&&h<19?"Buenas tardes":"Buenas noches";
 document.body.setAttribute("data-momento", h>=5&&h<11?"manana":h>=11&&h<17?"dia":h>=17&&h<20?"tarde":"noche");
-var t = clima ? Math.round(clima.current.temperature_2m)+"°" : "";
-$("mini").textContent = vistas()[actual]==="v-inicio" ? "" : p.t+(p.s?" "+p.s:"")+(t?"  ·  "+t:"");
 $("n-hora").textContent=p.t; $("n-temp").textContent=t;
 $("noche").classList.toggle("on", esNoche(h) && Date.now()>despiertaHasta);
 }
+function ajustarHora(){
+var e=$("hora"), c=$("fijo");
+e.style.fontSize="100px";
+e.style.fontSize=Math.floor(Math.min(100*c.clientWidth*.92/e.offsetWidth, c.clientHeight*.5))+"px";
+}
+window.addEventListener("resize",ajustarHora);
 function pedirClima(){
 var c=cfg.ciudad; if(!c) return;
 var url="https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+
@@ -293,7 +273,7 @@ horas.appendChild(c);
 }
 var dias=$("pron-dias"); dias.textContent="";
 for(var x=1;x<d.time.length;x++){
-var p=d.time[x].split("-"), fecha=new Date(p[0],p[1]-1,p[2]), q=el("div",undefined,"caja");
+var p=d.time[x].split("-"), fecha=new Date(p[0],p[1]-1,p[2]), q=el("div",undefined,"dia");
 q.appendChild(el("b",mayus(fecha.toLocaleDateString("es-US",{weekday:"short"}))));
 var iq=el("div"); iq.innerHTML=icono(d.weather_code[x],1); q.appendChild(iq);
 q.appendChild(el("span",Math.round(d.temperature_2m_max[x])+"° / "+Math.round(d.temperature_2m_min[x])+"°"));
@@ -308,7 +288,7 @@ var r=RECETAS[iReceta%RECETAS.length];
 $("r-nombre").textContent=r.n; $("r-meta").textContent=r.c;
 $("r-foto").style.backgroundImage='url("'+FOTOS+r.f+'")';
 lista($("r-ing"),r.i); lista($("r-pasos"),r.s);
-Array.prototype.forEach.call(document.querySelectorAll("#v-receta .cols>div"),function(d){d.scrollTop=0});
+Array.prototype.forEach.call(document.querySelectorAll("#v-receta .cuerpo"),function(d){d.scrollTop=0});
 }
 function pedirMundo(){
 if(!cfg.mundo) return;
@@ -328,37 +308,71 @@ if(!mundo) return;
 $("m-nombre").textContent=mundo.nombre; $("m-meta").textContent=mundo.meta;
 $("m-foto").style.backgroundImage=/^https:\/\/[^"\\]+$/.test(mundo.foto)?'url("'+mundo.foto+'")':"none";
 lista($("m-ing"),mundo.ing); $("m-pasos").textContent=mundo.pasos;
-verPasos(false);
-}
-function verPasos(si){
-$("m-caja").hidden=!si; $("m-foto").style.display=si?"none":"";
-$("b-pasos").textContent=si?"Ver foto":"Ver pasos";
-$("m-ing").classList.toggle("dos",!si && !!mundo && mundo.ing.length>10);
+document.querySelector("#v-mundo .cuerpo").scrollTop=0;
 }
 function vistas(){
-var v=["v-inicio","v-pronostico","v-receta"];
+var v=["v-inicio","v-horas","v-dias","v-receta"];
 if(cfg.mundo && mundo) v.push("v-mundo");
 return v;
 }
+var lugar={}, arrastre=null, arrastrado=false;
+function colocar(dx,animar){
+var v=vistas(), n=v.length;
+Array.prototype.forEach.call(document.querySelectorAll(".vista"),function(s){
+var i=v.indexOf(s.id), o=i-actual;
+if(i<0){s.classList.remove("cerca","anim");return}
+if(o>n/2) o-=n;
+if(o<-n/2) o+=n;
+var salto=Math.abs(o-(lugar[s.id]||0))>1;
+s.classList.toggle("anim",animar&&!salto);
+s.classList.toggle("cerca",o===0||(dx!==0&&Math.abs(o)===1));
+s.style.transform="translateX(calc("+o*100+"% + "+dx+"px))";
+lugar[s.id]=o;
+});
+}
 function mostrar(n){
 var v=vistas(); actual=((n%v.length)+v.length)%v.length; cambio=Date.now();
-Array.prototype.forEach.call(document.querySelectorAll(".vista"),function(s){s.classList.toggle("visible",s.id===v[actual])});
+colocar(0,true);
 var p=$("puntos"); p.textContent=""; v.forEach(function(_,i){p.appendChild(el("i",undefined,i===actual?"on":""))});
 pintarReloj();
 }
 function siguiente(){
-var sale=vistas()[actual];
 mostrar(actual+1);
-if(sale==="v-receta"){iReceta++;pintarReceta()}
-if(sale==="v-mundo") pedirMundo();
+if(actual===1){iReceta++;pintarReceta();pedirMundo()}
 }
 function fijar(si){fijada=si;cambio=Date.now();$("b-fijar").classList.toggle("activo",si);$("b-fijar").textContent=si?"Fijada":"Fijar"}
-$("principal").addEventListener("click",function(e){
-if(e.target.closest("button")||e.target.closest(".cols>div:not(.foto)")) return;
+var zona=$("principal");
+zona.addEventListener("pointerdown",function(e){
+arrastre={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),dx:0,activo:false};
+arrastrado=false; cambio=Date.now();
+});
+zona.addEventListener("pointermove",function(e){
+if(!arrastre||e.pointerId!==arrastre.id) return;
+var dx=e.clientX-arrastre.x, dy=e.clientY-arrastre.y;
+if(!arrastre.activo){
+if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)) return;
+arrastre.activo=arrastrado=true;
+try{zona.setPointerCapture(e.pointerId)}catch(x){}
+}
+arrastre.dx=dx; colocar(dx,false);
+});
+function soltar(e){
+if(!arrastre||e.pointerId!==arrastre.id) return;
+var a=arrastre; arrastre=null; cambio=Date.now();
+if(!a.activo) return;
+var rapido=Date.now()-a.t<300&&Math.abs(a.dx)>30;
+if(e.type==="pointerup"&&(rapido||Math.abs(a.dx)>zona.clientWidth*.25)) mostrar(actual+(a.dx<0?1:-1));
+else colocar(0,true);
+}
+window.addEventListener("pointerup",soltar);
+window.addEventListener("pointercancel",soltar);
+zona.addEventListener("click",function(e){
+if(arrastrado){arrastrado=false;return}
+if(e.target.closest(".cuerpo")) return;
 fijar(false); siguiente();
 });
+Array.prototype.forEach.call(document.querySelectorAll(".cuerpo"),function(c){c.addEventListener("scroll",function(){cambio=Date.now()})});
 $("b-fijar").addEventListener("click",function(){fijar(!fijada)});
-$("b-pasos").addEventListener("click",function(){var abrir=$("m-caja").hidden;verPasos(abrir);if(abrir)fijar(true)});
 $("noche").addEventListener("click",function(){despiertaHasta=Date.now()+60000;pintarReloj()});
 var borrador=null;
 [$("c-desde"),$("c-hasta")].forEach(function(s){for(var h=0;h<24;h++){var o=el("option",((h%12)||12)+(h<12?" a. m.":" p. m."));o.value=h;s.appendChild(o)}});
@@ -415,8 +429,9 @@ pintarReceta(); mostrar(0); pintarClima(); pedirClima(); pedirMundo(); sinDormir
 if(!cfg.ciudad) abrirAjustes();
 setInterval(function(){
 pintarReloj();
+if(arrastre && Date.now()-arrastre.t>15000){arrastre=null;colocar(0,true)}
 var id=vistas()[actual], dura=cfg.seg*(id==="v-receta"||id==="v-mundo"?2:1)*1000;
-if(!fijada && !$("ajustes").classList.contains("on") && Date.now()-cambio>=dura) siguiente();
+if(!fijada && !arrastre && !$("ajustes").classList.contains("on") && Date.now()-cambio>=dura) siguiente();
 },1000);
 setInterval(pedirClima,15*60000);
 </script>
