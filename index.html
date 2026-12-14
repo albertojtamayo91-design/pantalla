@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Pantalla de casa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:"Amazon Ember",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f6ff;background:#0b1020;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#fondo{position:fixed;top:0;left:0;right:0;bottom:0}
+body[data-momento="manana"] #fondo{background:linear-gradient(150deg,#1d3461,#4a5d94 55%,#b0685a)}
+body[data-momento="dia"] #fondo{background:linear-gradient(150deg,#0f3d6e,#1b6aa5 60%,#2a8c9e)}
+body[data-momento="tarde"] #fondo{background:linear-gradient(150deg,#2a1f55,#7a3b6b 58%,#b85c3c)}
+body[data-momento="noche"] #fondo{background:linear-gradient(150deg,#070b19,#111a38 60%,#1d2450)}
+#app{position:relative;display:flex;flex-direction:column;height:100%;padding:2.2vmin 3.5vmin}
+header{display:flex;align-items:center;justify-content:space-between;min-height:54px}
+#mini{font-size:20px;opacity:.9;font-weight:600}
+.botones{display:flex;gap:10px;margin-left:auto}
+button{font:inherit;color:inherit;background:rgba(255,255,255,.13);border:0;border-radius:999px;padding:10px 18px;font-size:16px;min-height:44px;cursor:pointer}
+button.activo{background:#ffd166;color:#201a05;font-weight:700}
+main{flex:1;min-height:0;position:relative}
+.vista{display:none;position:absolute;top:0;left:0;right:0;bottom:0}
+.vista.visible{display:flex;animation:entra .6s ease}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.65;min-height:18px;gap:12px}
+#puntos{display:flex;gap:8px}
+#puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+#puntos i.on{background:#fff}
+#v-inicio{align-items:center;justify-content:space-between;gap:4vw}
+.reloj{flex:1.25;min-width:0}
+#saludo{font-size:4.6vmin;opacity:.85}
+#hora{font-size:27vmin;line-height:1;font-weight:250;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hora small{font-size:.22em;font-weight:500;margin-left:.3em;letter-spacing:0}
+#fecha{font-size:5.4vmin}
+.ahora{flex:1;min-width:0;text-align:center;background:rgba(255,255,255,.09);border-radius:28px;padding:3vmin}
+.ahora svg{width:22vmin;height:22vmin}
+#temp{font-size:15vmin;line-height:1.05;font-weight:300}
+#desc{font-size:4.6vmin}
+#maxmin,#ciudad{font-size:3.6vmin;opacity:.85}
+#consejo{margin-top:1.5vmin;font-size:3.6vmin;color:#ffe29a}
+#v-pronostico{flex-direction:column;justify-content:center;gap:3vmin}
+h2{font-size:5.2vmin;font-weight:600}
+.fila{display:flex;gap:1.6vmin}
+.caja{flex:1;min-width:0;background:rgba(255,255,255,.1);border-radius:20px;text-align:center;padding:2vmin .5vmin}
+.caja b{display:block;font-size:3.8vmin;font-weight:600;white-space:nowrap}
+.caja svg{width:11vmin;height:11vmin}
+.caja span{display:block;font-size:3.6vmin}
+.caja em{display:block;font-style:normal;font-size:3vmin;color:#a8d8ff}
+.receta{flex-direction:column;min-height:0}
+.receta h2{line-height:1.15}
+.meta{font-size:17px;opacity:.8;margin:2px 0 10px}
+.cols{flex:1;min-height:0;display:flex;gap:22px}
+.cols>div{background:rgba(0,0,0,.24);border-radius:20px;padding:14px 18px;overflow:auto;-webkit-overflow-scrolling:touch}
+.ing{flex:1}
+.pasos{flex:1.6}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#ffe29a;margin-bottom:6px}
+ul,ol{padding-left:20px;font-size:18px;line-height:1.45}
+ol li{margin-bottom:6px}
+.foto{flex:1;min-width:0;border-radius:20px;background:rgba(0,0,0,.24) center/cover no-repeat}
+#m-pasos{white-space:pre-line;font-size:17px;line-height:1.45}
+.enlinea{margin-left:12px;font-size:14px;min-height:34px;padding:6px 14px}
+#v-receta{gap:16px}
+.plato{flex:0 0 36%;position:relative;border-radius:22px;overflow:hidden;background:rgba(0,0,0,.3) center/cover no-repeat}
+.titulo{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.86))}
+.titulo h2{font-size:4.8vmin;line-height:1.15}
+#r-meta{font-size:15px;color:#ffe29a;margin-top:4px}
+#v-receta .cols{min-width:0;gap:12px}
+#v-receta .cols>div{padding:12px 14px}
+#v-receta ul,#v-receta ol{font-size:16px;line-height:1.4;padding-left:18px}
+#noche{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:5;align-items:center;justify-content:center;flex-direction:column;color:#5a6076}
+#noche.on{display:flex}
+#n-hora{font-size:24vmin;font-weight:200;font-variant-numeric:tabular-nums}
+#n-temp{font-size:5vmin}
+#ajustes{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#10172e;z-index:10;overflow:auto;padding:24px}
+#ajustes.on{display:block}
+.panel{max-width:620px;margin:0 auto}
+.panel h2{font-size:26px;margin-bottom:6px}
+.panel p{font-size:15px;opacity:.8;margin-bottom:10px}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+input,select{font:inherit;font-size:17px;border-radius:10px;border:0;padding:9px 12px;background:#fff;color:#111;min-height:42px}
+input[type=checkbox]{width:26px;min-height:26px}
+.buscar{display:flex;gap:10px;margin:8px 0}
+.buscar input{flex:1;min-width:0}
+#resultados button{display:block;width:100%;text-align:left;border-radius:12px;margin-bottom:6px}
+#elegida{color:#ffe29a;font-size:16px;margin:6px 0 10px;min-height:20px}
+.acciones{display:flex;gap:10px;position:sticky;bottom:-24px;background:#10172e;padding:14px 0}
+.dos{columns:2;column-gap:28px}
+.acciones .principal{background:#ffd166;color:#201a05;font-weight:700}
+a{color:#a8d8ff}
+@media (orientation:portrait){
+#v-inicio{flex-direction:column;justify-content:center;text-align:center}
+.reloj,.ahora{flex:none;width:100%}
+.cols{flex-direction:column;gap:12px}
+.ing,.pasos{flex:1;min-height:0}
+.foto{flex:none;height:28vh}
+#v-receta{flex-direction:column;gap:12px}
+.plato{flex:0 0 27%}
+#v-receta ul,#v-receta ol{font-size:15px;line-height:1.35}
+#pron-horas,#pron-dias{flex-wrap:wrap}
+#pron-horas .caja,#pron-dias .caja{flex:1 0 30%}
+}
+</style>
+</head>
+<body data-momento="dia">
+<div id="fondo"></div>
+<div id="app">
+<header>
+<div id="mini"></div>
+<div class="botones">
+<button id="b-fijar" type="button">Fijar</button>
+<button id="b-ajustes" type="button">Ajustes</button>
+</div>
+</header>
+<main id="principal">
+<section class="vista" id="v-inicio">
+<div class="reloj">
+<div id="saludo"></div>
+<div id="hora"></div>
+<div id="fecha"></div>
+</div>
+<div class="ahora">
+<div id="icono"></div>
+<div id="temp">--°</div>
+<div id="desc">Cargando el clima…</div>
+<div id="maxmin"></div>
+<div id="ciudad"></div>
+<div id="consejo"></div>
+</div>
+</section>
+<section class="vista" id="v-pronostico">
+<h2>Próximas horas</h2>
+<div class="fila" id="pron-horas"></div>
+<h2>Próximos días</h2>
+<div class="fila" id="pron-dias"></div>
+</section>
+<section class="vista" id="v-receta">
+<div class="plato" id="r-foto">
+<div class="titulo"><h2 id="r-nombre"></h2><div id="r-meta"></div></div>
+</div>
+<div class="cols">
+<div class="ing"><h3>Ingredientes</h3><ul id="r-ing"></ul></div>
+<div class="pasos"><h3>Preparación</h3><ol id="r-pasos"></ol></div>
+</div>
+</section>
+<section class="vista receta" id="v-mundo">
+<h2 id="m-nombre"></h2>
+<div class="meta"><span id="m-meta"></span><button type="button" class="enlinea" id="b-pasos">Ver pasos</button></div>
+<div class="cols">
+<div class="foto" id="m-foto"></div>
+<div class="ing"><h3>Ingredientes (en inglés)</h3><ul id="m-ing"></ul></div>
+<div class="pasos" id="m-caja" hidden><h3>Preparación (en inglés)</h3><div id="m-pasos"></div></div>
+</div>
+</section>
+</main>
+<footer>
+<span id="estado"></span>
+<span id="puntos"></span>
+<span>Clima: Open-Meteo · Recetas y fotos: TheMealDB</span>
+</footer>
+</div>
+<div id="noche"><div id="n-hora"></div><div id="n-temp"></div></div>
+<div id="ajustes">
+<div class="panel">
+<h2>Ajustes</h2>
+<p>Escribe tu ciudad y tócala en la lista. Se guarda solo en esta tablet.</p>
+<form class="buscar" id="f-buscar">
+<input id="q" type="search" placeholder="Ciudad, por ejemplo Miami" autocomplete="off">
+<button type="submit">Buscar</button>
+</form>
+<div id="resultados"></div>
+<div id="elegida"></div>
+<label>Temperatura <select id="c-unidad"><option value="f">°F</option><option value="c">°C</option></select></label>
+<label>Reloj <select id="c-reloj"><option value="12">12 horas</option><option value="24">24 horas</option></select></label>
+<label>Segundos por pantalla <select id="c-seg"><option>10</option><option>20</option><option>30</option><option>60</option></select></label>
+<label>Más recetas al azar (en inglés) <input type="checkbox" id="c-mundo"></label>
+<label>Modo noche <input type="checkbox" id="c-noche"></label>
+<label>La noche empieza <select id="c-desde"></select></label>
+<label>La noche termina <select id="c-hasta"></select></label>
+<div class="acciones">
+<button type="button" class="principal" id="b-guardar">Guardar</button>
+<button type="button" id="b-cancelar">Cancelar</button>
+</div>
+<p style="margin-top:16px">Datos del clima de <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Recetas y fotos de <a href="https://www.themealdb.com/">TheMealDB</a>.</p>
+</div>
+</div>
+<script>
+"use strict";
+var FOTOS = "https://www.themealdb.com/images/media/meals/";
+var RECETAS = [
+{n:"Penne all'arrabbiata",c:"Italia · Pasta",f:"ustsqw1468250014.jpg",i:["450 g de penne","¼ taza de aceite de oliva","3 dientes de ajo","1 lata de tomate picado","½ cdta. de chile en hojuelas","½ cdta. de hierbas italianas","6 hojas de albahaca","Queso parmesano"],s:["Cuece la pasta en agua con sal, unos 9 minutos.","Dora el ajo en el aceite 1 a 2 minutos.","Agrega tomate, chile, hierbas, sal y pimienta; hierve 5 minutos.","Añade albahaca, mezcla con la pasta y sirve con parmesano."]},
+{n:"Espagueti a la boloñesa",c:"Italia · Carne",f:"sutysw1468247559.jpg",i:["350 g de espagueti","500 g de carne molida magra","2 cebollas","1 diente de ajo","90 g de champiñones","400 g de tomate en lata","300 ml de caldo de res","1 cda. de puré de tomate","1 cda. de salsa inglesa","1 cdta. de orégano","1 cda. de aceite y parmesano"],s:["Fríe la cebolla en el aceite 3 a 4 minutos.","Agrega ajo y carne y dora bien; suma champiñones y orégano.","Añade tomate, caldo, puré y salsa inglesa; cocina tapado a fuego bajo 30 minutos.","Cuece el espagueti, mezcla con la salsa y sirve con parmesano."]},
+{n:"Pollo teriyaki al horno",c:"Japón · Pollo",f:"wvpsxx1468256321.jpg",i:["2 pechugas de pollo","¾ taza de salsa de soya","½ taza de agua","¼ taza de azúcar morena","½ cdta. de jengibre molido","½ cdta. de ajo picado","4 cdas. de maicena","340 g de verduras para saltear","3 tazas de arroz integral"],s:["Hierve soya, agua, azúcar, jengibre y ajo; espesa con la maicena disuelta en 2 cdas. de agua.","Cubre el pollo con 1 taza de salsa y hornea a 175 °C (350 °F) unos 35 minutos, hasta que llegue a 74 °C (165 °F).","Desmenúzalo con dos tenedores.","Mezcla con las verduras cocidas, el arroz y el resto de la salsa."]},
+{n:"Macarrones con queso y pollo fajita",c:"Estados Unidos · Pollo",f:"qrqywr1503066605.jpg",i:["500 g de macarrones","3 pechugas en cubos","2 tazas de caldo de pollo","½ taza de crema","1 sobre de sazón para fajitas","1 taza de queso cheddar","1 cebolla pequeña","2 pimientos rojos","2 dientes de ajo","2 cdas. de aceite, sal y perejil"],s:["Sofríe cebolla, pimiento y ajo.","Haz un hueco, agrega el pollo con la sazón y la sal y dóralo.","Añade crema, caldo y pasta; cocina a fuego bajo 20 minutos, hasta que el pollo esté bien cocido.","Mezcla el queso y decora con perejil."]},
+{n:"Panqueques finos (crepas)",c:"Desayuno · Dulce",f:"rwuyqx1511383174.jpg",i:["100 g de harina","2 huevos grandes","300 ml de leche","1 cda. de aceite","Una pizca de sal","Azúcar, frambuesas y arándanos"],s:["Bate harina, huevos, leche, aceite y sal hasta que quede liso.","Si tienes tiempo, deja reposar 30 minutos.","Cocina en sartén caliente engrasada, 1 minuto por lado.","Sirve con azúcar y fruta."]},
+{n:"Panqueques de plátano",c:"Desayuno · Sin harina",f:"sywswr1511383814.jpg",i:["1 plátano grande","2 huevos","Una pizca de polvo de hornear","Unas gotas de vainilla","1 cdta. de aceite","25 g de nueces pecanas","125 g de frambuesas"],s:["Machaca el plátano hasta hacer puré.","Mezcla con huevos, polvo de hornear y vainilla.","Cocina porciones en sartén con poco aceite, 1 a 2 minutos por lado.","Sirve con las nueces y las frambuesas."]},
+{n:"Ratatouille",c:"Francia · Verduras",f:"wrpwuu1511786491.jpg",i:["2 berenjenas grandes","4 calabacines","2 pimientos amarillos","4 tomates grandes","1 cebolla","3 dientes de ajo","5 cdas. de aceite de oliva","1 cdta. de vinagre de vino tinto","1 cdta. de azúcar","Albahaca"],s:["Corta las verduras en trozos; escalda los tomates, pélalos y quita las semillas.","Dora berenjena, calabacín y pimiento en el aceite, por tandas.","Sofríe cebolla y ajo; agrega tomate, vinagre, azúcar y albahaca.","Junta todo y cocina a fuego bajo hasta que esté tierno."]},
+{n:"Sopa de huevo",c:"China · Sopa",f:"1529446137.jpg",i:["3 tazas de caldo de pollo","1 huevo","⅓ taza de guisantes","⅓ taza de champiñones","1 cda. de maicena","2 cdas. de agua","1 cdta. de aceite de sésamo","¼ cdta. de sal y de azúcar","Pimienta","¼ taza de cebollín"],s:["Hierve el caldo con sal, azúcar, pimienta y aceite de sésamo.","Agrega guisantes y champiñones.","Espesa con la maicena disuelta en el agua.","Vierte el huevo batido poco a poco, remueve y sirve con cebollín."]},
+{n:"Ensalada de salmón y aguacate",c:"Pescado · Ensalada",f:"1549542994.jpg",i:["400 g de salmón","3 aguacates","1 pepino","400 g de espinaca","4 cdas. de menta","1 limón verde (jugo y ralladura)","2 cdtas. de miel","3 cdas. de aceite de oliva"],s:["Sazona el salmón y úntalo con aceite.","Mezcla menta, limón, miel y aceite para el aderezo.","Reparte espinaca, aguacate y pepino en 4 platos con la mitad del aderezo.","Fríe el salmón 3 a 4 minutos por lado, ponlo encima y baña con el resto."]},
+{n:"Ensalada de pasta mediterránea",c:"Pasta · Fría",f:"wvqpwt1468339226.jpg",i:["350 g de farfalle (moñitos)","200 g de atún","200 g de mozzarella en bolitas","250 g de tomates cherry","40 g de aceitunas verdes","Albahaca","3 cdas. de aceite de oliva","Sal y pimienta"],s:["Cuece la pasta en agua con sal y enfríala bajo el grifo.","Corta los tomates y las aceitunas.","Mezcla todo con el atún, la mozzarella, la albahaca y el aceite.","Deja reposar media hora y sirve."]},
+{n:"Tortilla española",c:"España · Vegetariana",f:"quuxsx1511476154.jpg",i:["8 huevos","400 g de papas en láminas","1 cebolla","2 dientes de ajo","4 cdas. de aceite de oliva","25 g de mantequilla","Perejil","Pan y tomate para acompañar"],s:["Cocina la cebolla en aceite y mantequilla a fuego bajo, unos 15 minutos.","Agrega las papas, tapa y cocina 15 a 20 minutos hasta que estén suaves.","Añade ajo, perejil y huevos batidos; cuaja tapada unos 20 minutos.","Voltea con ayuda de un plato y termina de cocinar."]},
+{n:"Fajitas de garbanzos",c:"México · Vegetariana",f:"tvtxpq1511464705.jpg",i:["400 g de garbanzos cocidos","4 tortillas de maíz","1 aguacate","2 tomates","1 cebolla morada","1 limón verde","100 g de crema agria","2 cdtas. de harissa","2 cdtas. de vinagre","1 cda. de aceite, pimentón y cilantro"],s:["Hornea los garbanzos con aceite y pimentón a 200 °C (400 °F), 20 a 25 minutos.","Deja tomate y cebolla en el vinagre.","Machaca el aguacate con limón y sal; mezcla la crema con harissa.","Calienta las tortillas y arma las fajitas en la mesa."]},
+{n:"Arroz frito con pollo",c:"China · Pollo",f:"wuyd2h1765655837.jpg",i:["450 g de muslo de pollo en cubitos","4 tazas de arroz jazmín cocido del día anterior","3 huevos","1 zanahoria grande","⅔ taza de cebolla y ⅔ de guisantes","2 dientes de ajo","2 cdtas. de jengibre molido","2½ cdas. de soya","3 cdas. de aceite y 1 cdta. de sésamo","½ cdta. de cinco especias","Cebollín y sal"],s:["Dora el pollo con sal en un wok, hasta que llegue a 74 °C (165 °F), y resérvalo.","Revuelve los huevos y resérvalos.","Saltea cebolla, zanahoria, guisantes, ajo y jengibre.","Agrega arroz, soya, especias, pollo y huevo; termina con sésamo y cebollín."]},
+{n:"Res con brócoli",c:"China · Carne",f:"m0p0j81765568742.jpg",i:["450 g de filete en tiras","450 g de brócoli","2 cdas. de salsa de ostión","4 cdtas. de salsa de soya","2 cdtas. de jerez seco","¼ taza de caldo de pollo","1½ cdtas. de maicena","2 dientes de ajo","2 cdas. de aceite, pimienta"],s:["Marina la carne 10 minutos con 1 cdta. de soya, 1 de jerez, ½ de maicena y pimienta.","Mezcla el resto de la soya y el jerez con la salsa de ostión y el caldo.","Cuece el brócoli 2 minutos y escúrrelo.","Saltea la carne a fuego alto, agrega ajo, brócoli y salsa, y espesa con el resto de la maicena en 1 cda. de agua."]},
+{n:"Omelette francés",c:"Francia · Huevos",f:"yvpuuy1511797244.jpg",i:["3 huevos","2 trocitos de mantequilla","1 cdta. de parmesano","4 cdas. de queso gruyer","Estragón, perejil y cebollín","Sal y pimienta"],s:["Bate los huevos con parmesano, sal y pimienta.","Derrite mantequilla en sartén a fuego medio sin que se dore.","Vierte el huevo y lleva suavemente los bordes hacia el centro.","Cuando esté casi cuajado, añade queso y hierbas, dobla y sirve."]},
+{n:"Huevos con tomate al estilo chino",c:"China · Huevos",f:"rwvw8q1765660071.jpg",i:["5 huevos grandes","450 g de tomates","2 tazas de arroz jazmín","1 cda. de aceite vegetal","1 cdta. de aceite de sésamo","2 cdtas. de caldo en polvo","2 cdtas. de azúcar","Sal, pimienta y cebollín"],s:["Cocina el arroz.","Haz huevos revueltos suaves y resérvalos aún jugosos.","Saltea los tomates en gajos con caldo en polvo, azúcar, sal y pimienta.","Regresa los huevos, añade sésamo y cebollín y sirve con arroz."]}
+];
+function leer(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var cfg = Object.assign({ciudad:null,unidad:"f",reloj:"12",seg:20,mundo:false,noche:true,desde:22,hasta:7}, leer("pantalla.cfg")||{});
+var clima = null, mundo = null, fijada = false, actual = 0, cambio = Date.now(), despiertaHasta = 0;
+var iReceta = Math.floor(Math.random()*RECETAS.length);
+function $(id){return document.getElementById(id)}
+function el(tag,texto,clase){var e=document.createElement(tag);if(texto!==undefined)e.textContent=texto;if(clase)e.className=clase;return e}
+function sol(x,y,r){var s='<g stroke="#ffd166" stroke-width="3" stroke-linecap="round">';for(var a=0;a<8;a++){var t=a*Math.PI/4;s+='<line x1="'+(x+Math.cos(t)*(r+4))+'" y1="'+(y+Math.sin(t)*(r+4))+'" x2="'+(x+Math.cos(t)*(r+9))+'" y2="'+(y+Math.sin(t)*(r+9))+'"/>'}return s+'</g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffd166"/>'}
+function luna(){return '<path d="M40 12a20 20 0 1 0 12 34A18 18 0 0 1 40 12z" fill="#e8ecff"/>'}
+var NUBE='<path d="M18 48h28a10 10 0 0 0 1-20 15 15 0 0 0-29-2 11 11 0 0 0 0 22z" fill="#e6edf8"/>';
+function gotas(c){return '<g stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"><line x1="22" y1="52" x2="19" y2="60"/><line x1="33" y1="52" x2="30" y2="60"/><line x1="44" y1="52" x2="41" y2="60"/></g>'}
+function icono(cod,dia){
+var d;
+if(cod===0) d = dia?sol(32,32,13):luna();
+else if(cod<=2) d = (dia?sol(42,20,9):'<g transform="translate(14 -6) scale(.8)">'+luna()+'</g>')+NUBE;
+else if(cod===3) d = NUBE;
+else if(cod<=48) d = '<g stroke="#e6edf8" stroke-width="4" stroke-linecap="round"><line x1="14" y1="24" x2="50" y2="24"/><line x1="10" y1="34" x2="46" y2="34"/><line x1="18" y1="44" x2="54" y2="44"/></g>';
+else if(cod>=95) d = NUBE+'<path d="M34 42l-9 13h7l-3 9 12-15h-7l4-7z" fill="#ffd166"/>';
+else if((cod>=71&&cod<=77)||cod===85||cod===86) d = NUBE+'<g fill="#fff"><circle cx="21" cy="56" r="3"/><circle cx="32" cy="60" r="3"/><circle cx="43" cy="56" r="3"/></g>';
+else d = NUBE+gotas("#7cc4ff");
+return '<svg viewBox="0 0 64 64" aria-hidden="true">'+d+'</svg>';
+}
+function texto(c){
+var m={0:"Despejado",1:"Casi despejado",2:"Parcialmente nublado",3:"Nublado",45:"Niebla",48:"Niebla helada",51:"Llovizna ligera",53:"Llovizna",55:"Llovizna fuerte",56:"Llovizna helada",57:"Llovizna helada",61:"Lluvia ligera",63:"Lluvia",65:"Lluvia fuerte",66:"Lluvia helada",67:"Lluvia helada",71:"Nieve ligera",73:"Nieve",75:"Nieve fuerte",77:"Granos de nieve",80:"Chubascos ligeros",81:"Chubascos",82:"Chubascos fuertes",85:"Chubascos de nieve",86:"Chubascos de nieve",95:"Tormenta",96:"Tormenta con granizo",99:"Tormenta con granizo"};
+return m[c]||"Sin dato";
+}
+function mayus(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function partesHora(d){
+var h=d.getHours(), m=("0"+d.getMinutes()).slice(-2);
+if(cfg.reloj==="24") return {t:("0"+h).slice(-2)+":"+m, s:""};
+return {t:((h%12)||12)+":"+m, s:h<12?"a. m.":"p. m."};
+}
+function horaCorta(h){return cfg.reloj==="24" ? h+" h" : ((h%12)||12)+(h<12?" a. m.":" p. m.")}
+function esNoche(h){
+if(!cfg.noche || cfg.desde===cfg.hasta) return false;
+return cfg.desde>cfg.hasta ? (h>=cfg.desde||h<cfg.hasta) : (h>=cfg.desde&&h<cfg.hasta);
+}
+function pintarReloj(){
+var d=new Date(), h=d.getHours(), p=partesHora(d);
+$("hora").textContent=p.t; if(p.s) $("hora").appendChild(el("small",p.s));
+$("fecha").textContent=mayus(d.toLocaleDateString("es-US",{weekday:"long",day:"numeric",month:"long"}));
+$("saludo").textContent=h>=5&&h<12?"Buenos días":h>=12&&h<19?"Buenas tardes":"Buenas noches";
+document.body.setAttribute("data-momento", h>=5&&h<11?"manana":h>=11&&h<17?"dia":h>=17&&h<20?"tarde":"noche");
+var t = clima ? Math.round(clima.current.temperature_2m)+"°" : "";
+$("mini").textContent = vistas()[actual]==="v-inicio" ? "" : p.t+(p.s?" "+p.s:"")+(t?"  ·  "+t:"");
+$("n-hora").textContent=p.t; $("n-temp").textContent=t;
+$("noche").classList.toggle("on", esNoche(h) && Date.now()>despiertaHasta);
+}
+function pedirClima(){
+var c=cfg.ciudad; if(!c) return;
+var url="https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+
+"&current=temperature_2m,apparent_temperature,weather_code,is_day"+
+"&hourly=temperature_2m,weather_code,precipitation_probability,is_day"+
+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"+
+"&forecast_days=6&timezone=auto&temperature_unit="+(cfg.unidad==="f"?"fahrenheit":"celsius");
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+if(cfg.ciudad!==c) return;
+clima=j; guardar("pantalla.clima",{lat:c.lat,lon:c.lon,unidad:cfg.unidad,hora:Date.now(),datos:j});
+$("estado").textContent="Actualizado "+partesHora(new Date()).t; pintarClima();
+}).catch(function(){
+$("estado").textContent="Sin conexión con el clima";
+if(!clima) $("desc").textContent="No pude cargar el clima";
+});
+}
+function pintarClima(){
+if(!clima) return;
+var a=clima.current, d=clima.daily, h=clima.hourly, f=cfg.unidad==="f";
+$("icono").innerHTML=icono(a.weather_code,a.is_day);
+$("temp").textContent=Math.round(a.temperature_2m)+"°";
+$("desc").textContent=texto(a.weather_code)+" · se siente "+Math.round(a.apparent_temperature)+"°";
+$("maxmin").textContent="Máx "+Math.round(d.temperature_2m_max[0])+"°  ·  Mín "+Math.round(d.temperature_2m_min[0])+"°";
+$("ciudad").textContent=cfg.ciudad.nombre;
+var lluvia=d.precipitation_probability_max[0], max=d.temperature_2m_max[0], min=d.temperature_2m_min[0];
+$("consejo").textContent = lluvia>=50 ? "Lleva paraguas: "+lluvia+"% de lluvia" :
+max>=(f?90:32) ? "Hará calor: toma agua" : min<=(f?40:4) ? "Hace frío: abrígate" : "";
+var horas=$("pron-horas"); horas.textContent="";
+var i=0; while(i<h.time.length-1 && h.time[i]<=a.time) i++;
+for(var k=0;k<6 && i+k*2<h.time.length;k++){
+var n=i+k*2, c=el("div",undefined,"caja");
+c.appendChild(el("b",horaCorta(Number(h.time[n].slice(11,13)))));
+var ic=el("div"); ic.innerHTML=icono(h.weather_code[n],h.is_day[n]); c.appendChild(ic);
+c.appendChild(el("span",Math.round(h.temperature_2m[n])+"°"));
+c.appendChild(el("em",(h.precipitation_probability[n]||0)+"% lluvia"));
+horas.appendChild(c);
+}
+var dias=$("pron-dias"); dias.textContent="";
+for(var x=1;x<d.time.length;x++){
+var p=d.time[x].split("-"), fecha=new Date(p[0],p[1]-1,p[2]), q=el("div",undefined,"caja");
+q.appendChild(el("b",mayus(fecha.toLocaleDateString("es-US",{weekday:"short"}))));
+var iq=el("div"); iq.innerHTML=icono(d.weather_code[x],1); q.appendChild(iq);
+q.appendChild(el("span",Math.round(d.temperature_2m_max[x])+"° / "+Math.round(d.temperature_2m_min[x])+"°"));
+q.appendChild(el("em",(d.precipitation_probability_max[x]||0)+"% lluvia"));
+dias.appendChild(q);
+}
+pintarReloj();
+}
+function lista(ul,cosas){ul.textContent="";cosas.forEach(function(c){ul.appendChild(el("li",c))})}
+function pintarReceta(){
+var r=RECETAS[iReceta%RECETAS.length];
+$("r-nombre").textContent=r.n; $("r-meta").textContent=r.c;
+$("r-foto").style.backgroundImage='url("'+FOTOS+r.f+'")';
+lista($("r-ing"),r.i); lista($("r-pasos"),r.s);
+Array.prototype.forEach.call(document.querySelectorAll("#v-receta .cols>div"),function(d){d.scrollTop=0});
+}
+function pedirMundo(){
+if(!cfg.mundo) return;
+fetch("https://www.themealdb.com/api/json/v1/1/random.php").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+var m=j.meals&&j.meals[0]; if(!m) return;
+var ing=[];
+for(var i=1;i<=20;i++){
+var n=(m["strIngredient"+i]||"").trim(), q=(m["strMeasure"+i]||"").trim();
+if(n) ing.push((q+" "+n).trim());
+}
+mundo={nombre:m.strMeal||"",meta:[m.strArea,m.strCategory].filter(Boolean).join(" · "),foto:m.strMealThumb||"",ing:ing,pasos:(m.strInstructions||"").trim()};
+if(vistas()[actual]!=="v-mundo") pintarMundo();
+}).catch(function(){});
+}
+function pintarMundo(){
+if(!mundo) return;
+$("m-nombre").textContent=mundo.nombre; $("m-meta").textContent=mundo.meta;
+$("m-foto").style.backgroundImage=/^https:\/\/[^"\\]+$/.test(mundo.foto)?'url("'+mundo.foto+'")':"none";
+lista($("m-ing"),mundo.ing); $("m-pasos").textContent=mundo.pasos;
+verPasos(false);
+}
+function verPasos(si){
+$("m-caja").hidden=!si; $("m-foto").style.display=si?"none":"";
+$("b-pasos").textContent=si?"Ver foto":"Ver pasos";
+$("m-ing").classList.toggle("dos",!si && !!mundo && mundo.ing.length>10);
+}
+function vistas(){
+var v=["v-inicio","v-pronostico","v-receta"];
+if(cfg.mundo && mundo) v.push("v-mundo");
+return v;
+}
+function mostrar(n){
+var v=vistas(); actual=((n%v.length)+v.length)%v.length; cambio=Date.now();
+Array.prototype.forEach.call(document.querySelectorAll(".vista"),function(s){s.classList.toggle("visible",s.id===v[actual])});
+var p=$("puntos"); p.textContent=""; v.forEach(function(_,i){p.appendChild(el("i",undefined,i===actual?"on":""))});
+pintarReloj();
+}
+function siguiente(){
+var sale=vistas()[actual];
+mostrar(actual+1);
+if(sale==="v-receta"){iReceta++;pintarReceta()}
+if(sale==="v-mundo") pedirMundo();
+}
+function fijar(si){fijada=si;cambio=Date.now();$("b-fijar").classList.toggle("activo",si);$("b-fijar").textContent=si?"Fijada":"Fijar"}
+$("principal").addEventListener("click",function(e){
+if(e.target.closest("button")||e.target.closest(".cols>div:not(.foto)")) return;
+fijar(false); siguiente();
+});
+$("b-fijar").addEventListener("click",function(){fijar(!fijada)});
+$("b-pasos").addEventListener("click",function(){var abrir=$("m-caja").hidden;verPasos(abrir);if(abrir)fijar(true)});
+$("noche").addEventListener("click",function(){despiertaHasta=Date.now()+60000;pintarReloj()});
+var borrador=null;
+[$("c-desde"),$("c-hasta")].forEach(function(s){for(var h=0;h<24;h++){var o=el("option",((h%12)||12)+(h<12?" a. m.":" p. m."));o.value=h;s.appendChild(o)}});
+function abrirAjustes(){
+borrador=cfg.ciudad;
+$("c-unidad").value=cfg.unidad; $("c-reloj").value=cfg.reloj; $("c-seg").value=cfg.seg;
+$("c-mundo").checked=cfg.mundo; $("c-noche").checked=cfg.noche;
+$("c-desde").value=cfg.desde; $("c-hasta").value=cfg.hasta;
+$("q").value=""; $("resultados").textContent="";
+$("elegida").textContent=borrador?"Ciudad elegida: "+borrador.nombre:"Todavía no has elegido ciudad.";
+$("b-cancelar").hidden=!cfg.ciudad;
+$("ajustes").classList.add("on");
+}
+$("b-ajustes").addEventListener("click",abrirAjustes);
+$("b-cancelar").addEventListener("click",function(){$("ajustes").classList.remove("on")});
+$("f-buscar").addEventListener("submit",function(e){
+e.preventDefault();
+var q=$("q").value.trim(), caja=$("resultados"); if(!q) return;
+caja.textContent="Buscando…";
+fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=es&name="+encodeURIComponent(q))
+.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+caja.textContent="";
+if(!j.results){caja.textContent="No encontré esa ciudad. Prueba solo con el nombre.";return}
+j.results.forEach(function(c){
+var b=el("button",[c.name,c.admin1,c.country].filter(Boolean).join(", ")); b.type="button";
+b.addEventListener("click",function(){
+borrador={nombre:c.name,lat:c.latitude,lon:c.longitude};
+caja.textContent=""; $("elegida").textContent="Ciudad elegida: "+b.textContent;
+});
+caja.appendChild(b);
+});
+}).catch(function(){caja.textContent="No pude buscar. Revisa el Wi-Fi."});
+});
+$("b-guardar").addEventListener("click",function(){
+if(!borrador){$("elegida").textContent="Primero busca y toca tu ciudad.";return}
+if(borrador!==cfg.ciudad || $("c-unidad").value!==cfg.unidad) clima=null;
+cfg={ciudad:borrador,unidad:$("c-unidad").value,reloj:$("c-reloj").value,seg:Number($("c-seg").value),
+mundo:$("c-mundo").checked,noche:$("c-noche").checked,desde:Number($("c-desde").value),hasta:Number($("c-hasta").value)};
+guardar("pantalla.cfg",cfg);
+$("ajustes").classList.remove("on");
+despiertaHasta=Date.now()+60000;
+mostrar(0); pedirClima(); if(!mundo) pedirMundo();
+});
+var bloqueo=null;
+function sinDormir(){
+if(!("wakeLock" in navigator)||document.visibilityState!=="visible") return;
+navigator.wakeLock.request("screen").then(function(b){bloqueo=b}).catch(function(){});
+}
+document.addEventListener("visibilitychange",function(){sinDormir();if(document.visibilityState==="visible")pedirClima()});
+document.addEventListener("click",function(){if(!bloqueo||bloqueo.released)sinDormir()});
+var previo=leer("pantalla.clima");
+if(previo&&cfg.ciudad&&previo.lat===cfg.ciudad.lat&&previo.lon===cfg.ciudad.lon&&previo.unidad===cfg.unidad&&Date.now()-previo.hora<3*3600000) clima=previo.datos;
+pintarReceta(); mostrar(0); pintarClima(); pedirClima(); pedirMundo(); sinDormir();
+if(!cfg.ciudad) abrirAjustes();
+setInterval(function(){
+pintarReloj();
+var id=vistas()[actual], dura=cfg.seg*(id==="v-receta"||id==="v-mundo"?2:1)*1000;
+if(!fijada && !$("ajustes").classList.contains("on") && Date.now()-cambio>=dura) siguiente();
+},1000);
+setInterval(pedirClima,15*60000);
+</script>
+</body>
+</html>
